@@ -1,6 +1,26 @@
 [
  {
   "name": [
+   "《台风》的平静与风暴方向",
+   "Typhoon · calm and storm"
+  ],
+  "year": 2026,
+  "model": "Llama 3.2 3B Instruct",
+  "kind": "direction",
+  "group": "style",
+  "n": 529,
+  "unit": [
+   "个评分段落",
+   "rated paragraphs"
+  ],
+  "note": [
+   "由末位激活的平静组均值减去风暴组均值得到方向。正系数趋向平静，负系数趋向风暴。另用整段的平均隐状态读出强度。见 F6。",
+   "Subtract storm from calm using final-token means. Positive coefficients favor calm. A separate probe reads mean-pooled states to score a passage. See F6."
+  ],
+  "url": "https://arxiv.org/abs/2611.17768"
+ },
+ {
+  "name": [
    "助手轴",
    "Assistant Axis"
   ],
