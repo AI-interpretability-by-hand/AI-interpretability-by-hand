@@ -1,6 +1,8 @@
-# Representation Engineering by Hand · 表征工程
+# AI-interpretability-by-hand
 
-[中英双语教材 · Interactive textbook](https://representation-engineering.chris02.chatgpt.site) · [中文纸书](https://representation-engineering.chris02.chatgpt.site/zh.pdf) · [English edition](https://representation-engineering.chris02.chatgpt.site/en.pdf)
+[中英双语教材 · Interactive textbook](https://ai-interpretability-by-hand.chris02.chatgpt.site) · [中文纸书](https://ai-interpretability-by-hand.chris02.chatgpt.site/zh.pdf) · [English edition](https://ai-interpretability-by-hand.chris02.chatgpt.site/en.pdf)
+
+[Experiments by chapter · 34 份独立 Git 练习](LABS.md) · [Chalk talks, code alongs and shorts · 板书、跟写与短片](https://ai-interpretability-by-hand.chris02.chatgpt.site/#films) · [GitHub Project](https://github.com/orgs/AI-interpretability-by-hand/projects/1)
 
 The 24 core experiments and six architecture experiments include 110 numerical checks. Each numbered function is a small, inspectable model. The experiments use constructed examples so you can reproduce the arithmetic on paper.
 
@@ -11,8 +13,8 @@ The 24 core experiments and six architecture experiments include 110 numerical c
 Python 3.11+ · Standard library only · CPU
 
 ```bash
-git clone https://github.com/yiyuanli939/representation-engineering-by-hand.git
-cd representation-engineering-by-hand
+git clone https://github.com/AI-interpretability-by-hand/AI-interpretability-by-hand.git
+cd AI-interpretability-by-hand
 uv run --no-project --python 3.12 lab.py test
 uv run --no-project --python 3.12 lab.py 08
 uv run --no-project --python 3.12 lab.py all --seed 8 --out results
@@ -24,18 +26,18 @@ With an existing interpreter, use `python lab.py 08`. The output directory store
 
 | Chapters | Questions | 教材 |
 | --- | --- | --- |
-| 01–04 | What changes during prefill and attention? | [从输入位置读到 logits](https://representation-engineering.chris02.chatgpt.site/#01) |
-| 05–08 | What separates prediction from control? | [均值差、PCA、探针、投影](https://representation-engineering.chris02.chatgpt.site/#05) |
-| 09–12 | How do we select a direction? | [拒答、筛选、权重正交化、子空间](https://representation-engineering.chris02.chatgpt.site/#09) |
-| 13–16 | How do sparse features contribute to a direction? | [叠加、字典、特征审计](https://representation-engineering.chris02.chatgpt.site/#13) |
-| 17–20 | Which computations matter? | [替换、路径与归因图](https://representation-engineering.chris02.chatgpt.site/#17) |
-| 21–24 | How can an explanation be tested? | [统计、因果和复现](https://representation-engineering.chris02.chatgpt.site/#21) |
+| 01–04 | What changes during prefill and attention? | [从输入位置读到 logits](https://ai-interpretability-by-hand.chris02.chatgpt.site/#01) |
+| 05–08 | What separates prediction from control? | [均值差、PCA、探针、投影](https://ai-interpretability-by-hand.chris02.chatgpt.site/#05) |
+| 09–12 | How do we select a direction? | [拒答、筛选、权重正交化、子空间](https://ai-interpretability-by-hand.chris02.chatgpt.site/#09) |
+| 13–16 | How do sparse features contribute to a direction? | [叠加、字典、特征审计](https://ai-interpretability-by-hand.chris02.chatgpt.site/#13) |
+| 17–20 | Which computations matter? | [替换、路径与归因图](https://ai-interpretability-by-hand.chris02.chatgpt.site/#17) |
+| 21–24 | How can an explanation be tested? | [统计、因果和复现](https://ai-interpretability-by-hand.chris02.chatgpt.site/#21) |
 
-The [engineering chapters](https://representation-engineering.chris02.chatgpt.site/#E1) cover project setup, uv, data organization, Hugging Face snapshots, tokenization, run tracking and scoped agent jobs. They include the larger PyTorch and Hugging Face examples.
+The [engineering chapters](https://ai-interpretability-by-hand.chris02.chatgpt.site/#E1) cover project setup, uv, data organization, Hugging Face snapshots, tokenization, run tracking and scoped agent jobs. They include the larger PyTorch and Hugging Face examples.
 
 ## Advanced · 进阶架构实验
 
-[Read the architecture chapters](https://representation-engineering.chris02.chatgpt.site/#V1) · [Vector atlas](https://representation-engineering.chris02.chatgpt.site/#atlas) · [Research records](atlas.json)
+[Read the architecture chapters](https://ai-interpretability-by-hand.chris02.chatgpt.site/#V1) · [Vector atlas](https://ai-interpretability-by-hand.chris02.chatgpt.site/#atlas) · [Research records](atlas.json)
 
 `advanced.py` declares NumPy as an inline dependency. Select one experiment with its ID, or run the entire set.
 
@@ -55,7 +57,7 @@ uv run advanced.py test
 | V5 | A memory pulse | 循环状态与当前输出 |
 | V6 | Representation alignment | 全局拟合与目标方向迁移 |
 
-Each record in `atlas.json` includes bilingual names, year, example models, representation type, observed count, unit, interpretation and a primary link. The unit identifies what the study counted. [Chapter F5](https://representation-engineering.chris02.chatgpt.site/#F5) computes the rank of a dictionary by hand.
+Each record in `atlas.json` includes bilingual names, year, example models, representation type, observed count, unit, interpretation and a primary link. The unit identifies what the study counted. [Chapter F5](https://ai-interpretability-by-hand.chris02.chatgpt.site/#F5) computes the rank of a dictionary by hand.
 
 ## Reproducing a result · 复跑
 
