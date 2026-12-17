@@ -2,7 +2,7 @@
 
 [中英双语教材 · Interactive textbook](https://representation-engineering.chris02.chatgpt.site) · [中文纸书](https://representation-engineering.chris02.chatgpt.site/zh.pdf) · [English edition](https://representation-engineering.chris02.chatgpt.site/en.pdf)
 
-One Python file, 24 experiments, 79 numerical checks. Each numbered function is a small, inspectable model. The experiments use constructed examples so you can reproduce the arithmetic on paper.
+The 24 core experiments and six architecture experiments include 110 numerical checks. Each numbered function is a small, inspectable model. The experiments use constructed examples so you can reproduce the arithmetic on paper.
 
 每一个两位数编号都对应正文的一章。先写下你的预测，再把程序输出和手算结果逐项比较。第 08 章中，两个模型在三张档案卡上打出相同的分数。删去对角线分量后，两条规则给出了不同的答案。
 
@@ -32,6 +32,30 @@ With an existing interpreter, use `python lab.py 08`. The output directory store
 | 21–24 | How can an explanation be tested? | [统计、因果和复现](https://representation-engineering.chris02.chatgpt.site/#21) |
 
 The [engineering chapters](https://representation-engineering.chris02.chatgpt.site/#E1) cover project setup, uv, data organization, Hugging Face snapshots, tokenization, run tracking and scoped agent jobs. They include the larger PyTorch and Hugging Face examples.
+
+## Advanced · 进阶架构实验
+
+[Read the architecture chapters](https://representation-engineering.chris02.chatgpt.site/#V1) · [Vector atlas](https://representation-engineering.chris02.chatgpt.site/#atlas) · [Research records](atlas.json)
+
+`advanced.py` declares NumPy as an inline dependency. Select one experiment with its ID, or run the entire set.
+
+```bash
+uv run advanced.py V2
+uv run advanced.py V4
+uv run advanced.py all
+uv run advanced.py test
+```
+
+| ID | Experiment | 比较对象 |
+| --- | --- | --- |
+| V1 | Residual branches | 串行、并行、归一化顺序 |
+| V2 | Shared KV edits | MHA、GQA、MQA 与 RoPE |
+| V3 | Path interaction | SwiGLU 门控分支和数值分支 |
+| V4 | Route replay | MoE 路由、专家输出和共享分支 |
+| V5 | A memory pulse | 循环状态与当前输出 |
+| V6 | Representation alignment | 全局拟合与目标方向迁移 |
+
+Each record in `atlas.json` includes bilingual names, year, example models, representation type, observed count, unit, interpretation and a primary link. The unit identifies what the study counted. [Chapter F5](https://representation-engineering.chris02.chatgpt.site/#F5) computes the rank of a dictionary by hand.
 
 ## Reproducing a result · 复跑
 
