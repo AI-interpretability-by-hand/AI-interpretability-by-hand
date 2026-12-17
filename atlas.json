@@ -1,0 +1,702 @@
+[
+ {
+  "name": [
+   "助手轴",
+   "Assistant Axis"
+  ],
+  "year": 2026,
+  "model": "Gemma 2 27B · Qwen3 32B · Llama 3.3 70B",
+  "kind": "direction",
+  "group": "behavior",
+  "n": 275,
+  "unit": [
+   "种角色原型",
+   "role archetypes"
+  ],
+  "note": [
+   "比较默认助手与其他角色的平均激活。沿这条轴追踪多轮对话，可以看到模型何时偏离助手角色。",
+   "The mean difference between the default assistant and other roles tracks persona drift over a conversation."
+  ],
+  "url": "https://www.anthropic.com/research/assistant-axis"
+ },
+ {
+  "name": [
+   "人格特质向量",
+   "Persona vectors"
+  ],
+  "year": 2025,
+  "model": "Qwen2.5 7B · Llama 3.1 8B Instruct",
+  "kind": "bank",
+  "group": "behavior",
+  "n": 3,
+  "unit": [
+   "项主要特质",
+   "primary traits"
+  ],
+  "note": [
+   "研究集中考察恶意、迎合和编造信息。微调前后的投影变化能帮助追踪性格变化。",
+   "The main experiments track malicious behavior, sycophancy and hallucination. Changes in projection reveal trait shifts during fine-tuning."
+  ],
+  "url": "https://www.anthropic.com/research/persona-vectors"
+ },
+ {
+  "name": [
+   "情绪概念",
+   "Emotion concepts"
+  ],
+  "year": 2026,
+  "model": "Claude Sonnet 4.5",
+  "kind": "bank",
+  "group": "behavior",
+  "n": 171,
+  "unit": [
+   "个情绪词",
+   "emotion words"
+  ],
+  "note": [
+   "研究者用描写人物情绪的短篇故事提取向量，再测量这些向量在助手对话中的激活。",
+   "The team extracted vectors from short stories about characters experiencing emotions and tracked the same patterns in assistant conversations."
+  ],
+  "url": "https://www.anthropic.com/research/emotion-concepts-function"
+ },
+ {
+  "name": [
+   "赞同与奉承",
+   "Agreement and flattery"
+  ],
+  "year": 2025,
+  "model": "Qwen3 · Llama 3 · GPT-OSS",
+  "kind": "bank",
+  "group": "behavior",
+  "n": 3,
+  "unit": [
+   "种行为对照",
+   "contrasted behaviors"
+  ],
+  "note": [
+   "分别比较真诚赞同、迎合式赞同和奉承。前两种赞同在浅层较相似，在深层逐渐分开。",
+   "The study compares genuine agreement, sycophantic agreement and sycophantic praise. The two agreement directions separate with depth."
+  ],
+  "url": "https://arxiv.org/abs/2509.21305"
+ },
+ {
+  "name": [
+   "对比式行为引导",
+   "Contrastive activation addition"
+  ],
+  "year": 2023,
+  "model": "Llama 2 Chat 7B / 13B",
+  "kind": "bank",
+  "group": "behavior",
+  "n": 7,
+  "unit": [
+   "类目标行为",
+   "behavior categories"
+  ],
+  "note": [
+   "对成对答案的残差激活求平均差，将方向用于开放式生成。测试涵盖迎合、幻觉与拒答等行为。",
+   "Mean activation differences from paired answers steer open-ended generation. The tests include sycophancy, hallucination and refusal."
+  ],
+  "url": "https://arxiv.org/abs/2312.06681"
+ },
+ {
+  "name": [
+   "正负情感",
+   "Sentiment polarity"
+  ],
+  "year": 2023,
+  "model": "GPT-2 small · Pythia 1.4B / 2.8B",
+  "kind": "direction",
+  "group": "behavior",
+  "n": 1,
+  "unit": [
+   "条情感轴",
+   "sentiment axis"
+  ],
+  "note": [
+   "影评续写与情感分类中，研究者沿正负情感轴替换激活，检验哪些词位汇总了前文的情感。",
+   "The authors patch a sentiment coordinate in review completion and classification to locate positions that summarize prior sentiment."
+  ],
+  "url": "https://arxiv.org/abs/2310.15154"
+ },
+ {
+  "name": [
+   "毒性语言与偏好优化",
+   "Toxicity and preference optimization"
+  ],
+  "year": 2024,
+  "model": "GPT-2 medium",
+  "kind": "bank",
+  "group": "behavior",
+  "n": 128,
+  "unit": [
+   "个用于奇异值分解的 MLP 输出向量",
+   "MLP value vectors used for SVD"
+  ],
+  "note": [
+   "研究者用毒性探针筛出 MLP 写入向量。偏好优化后，这些向量仍然存在，触发它们的激活模式发生变化。",
+   "A toxicity probe selects MLP output vectors. After preference optimization the vectors persist, while the activation patterns that recruit them shift."
+  ],
+  "url": "https://arxiv.org/abs/2401.01967"
+ },
+ {
+  "name": [
+   "诚实表达",
+   "Honesty readout"
+  ],
+  "year": 2023,
+  "model": "Llama 2 Chat 7B / 13B",
+  "kind": "direction",
+  "group": "behavior",
+  "n": 2,
+  "unit": [
+   "种指令条件",
+   "instruction conditions"
+  ],
+  "note": [
+   "对同一批陈述分别给出诚实与不诚实的指令，逐层估计读出方向，再逐词追踪新场景中生成的回答。",
+   "Contrasting honest and dishonest instructions over the same statements yields layerwise readouts. The authors track their scores token by token in new scenarios."
+  ],
+  "url": "https://arxiv.org/abs/2310.01405"
+ },
+ {
+  "name": [
+   "策略性欺骗",
+   "Strategic deception"
+  ],
+  "year": 2025,
+  "model": "Llama 3.3 70B Instruct",
+  "kind": "direction",
+  "group": "behavior",
+  "n": 4,
+  "unit": [
+   "套评测数据",
+   "evaluation datasets"
+  ],
+  "note": [
+   "研究者用成对指令训练线性探针，再用角色扮演、两组交易报告及刻意低表现任务检验泛化。",
+   "A linear probe trained on paired instructions is tested in role play, two trading-report settings and a task involving deliberate underperformance."
+  ],
+  "url": "https://arxiv.org/abs/2502.03407"
+ },
+ {
+  "name": [
+   "事实性与注意力头",
+   "Truthfulness in attention heads"
+  ],
+  "year": 2023,
+  "model": "LLaMA 7B",
+  "kind": "bank",
+  "group": "behavior",
+  "n": 48,
+  "unit": [
+   "个选中的注意力头",
+   "selected attention heads"
+  ],
+  "note": [
+   "先按验证集探针准确率给注意力头排序，再沿每个选中头的方向干预。实验同时考察回答的真实性与信息量。",
+   "The authors rank heads by validation probe accuracy, then intervene along head-specific directions. They measure both truthfulness and informativeness."
+  ],
+  "url": "https://arxiv.org/abs/2306.03341"
+ },
+ {
+  "name": [
+   "实体熟悉度与幻觉",
+   "Entity familiarity and hallucinations"
+  ],
+  "year": 2024,
+  "model": "Gemma 2 2B / 9B",
+  "kind": "feature",
+  "group": "behavior",
+  "n": 4,
+  "unit": [
+   "类实体",
+   "entity types"
+  ],
+  "note": [
+   "篮球运动员、电影、城市和歌曲共享一些指示熟悉度的稀疏特征。对这些特征做干预会改变模型回答属性问题的意愿。",
+   "Sparse features signal familiarity across basketball players, movies, cities and songs. Interventions change how often the model answers attribute questions."
+  ],
+  "url": "https://arxiv.org/abs/2411.14257"
+ },
+ {
+  "name": [
+   "伤害判断与拒答",
+   "Harm assessment and refusal"
+  ],
+  "year": 2025,
+  "model": "Llama 2 Chat · Llama 3 Instruct · Qwen2 Instruct",
+  "kind": "bank",
+  "group": "behavior",
+  "n": 2,
+  "unit": [
+   "个取样位置",
+   "token positions"
+  ],
+  "note": [
+   "在用户指令末尾和完整提示末尾分别取样，前者突出伤害判断，后者突出拒答决策。两者能在误拒时分离。",
+   "The study reads harm assessment at the end of the user instruction and refusal at the end of the formatted prompt. The signals can diverge on over-refusals."
+  ],
+  "url": "https://arxiv.org/abs/2507.11878"
+ },
+ {
+  "name": [
+   "单方向拒答干预",
+   "Single-direction refusal"
+  ],
+  "year": 2024,
+  "model": "13 chat models · up to 72B",
+  "kind": "direction",
+  "group": "behavior",
+  "n": 1,
+  "unit": [
+   "个干预维度",
+   "intervention dimension"
+  ],
+  "note": [
+   "在各模型中分别寻找一个方向。沿该方向加入激活与消去其投影，会使拒答率朝相反方向变化。",
+   "The authors find a direction separately in each model. Adding along it and erasing its projection move refusal rates in opposite directions."
+  ],
+  "url": "https://arxiv.org/abs/2406.11717"
+ },
+ {
+  "name": [
+   "拒答概念锥",
+   "Refusal concept cones"
+  ],
+  "year": 2025,
+  "model": "Gemma 2 · Qwen2.5",
+  "kind": "subspace",
+  "group": "behavior",
+  "n": 5,
+  "unit": [
+   "维，研究报告的最高锥维数",
+   "dimensions in the largest reported cones"
+  ],
+  "note": [
+   "在每个候选锥中采样 256 个方向检验效果。研究同时考察干预一条方向后，另一条方向上的信号如何变化。",
+   "The team tests 256 sampled directions per cone and asks how intervening on one direction changes the signal along another."
+  ],
+  "url": "https://arxiv.org/abs/2502.17420"
+ },
+ {
+  "name": [
+   "多种拒答方式",
+   "Forms of non-compliance"
+  ],
+  "year": 2026,
+  "model": "Gemma 2 9B IT · Llama 3.1 8B Instruct",
+  "kind": "bank",
+  "group": "behavior",
+  "n": 11,
+  "unit": [
+   "个拒答评测子集",
+   "refusal evaluation splits"
+  ],
+  "note": [
+   "不同拒答类别的方向在几何上可分。方向选择对拒答措辞的影响突出，各方向的拒答与误拒权衡则很相似。",
+   "Distinct directions yield similar trade-offs between refusal and over-refusal. The clearest differences appear in the way the models phrase a refusal."
+  ],
+  "url": "https://arxiv.org/abs/2602.02132"
+ },
+ {
+  "name": [
+   "推理风格",
+   "Reasoning styles"
+  ],
+  "year": 2025,
+  "model": "DeepSeek-R1-Distill · Qwen / Llama",
+  "kind": "bank",
+  "group": "behavior",
+  "n": 4,
+  "unit": [
+   "类推理行为",
+   "reasoning behaviors"
+  ],
+  "note": [
+   "研究者对表达不确定性、举例检验、回溯和补充知识分别提取方向，再用 50 个新任务测试干预。",
+   "Separate vectors target uncertainty, testing examples, backtracking and adding knowledge. The authors test each intervention on 50 unseen tasks."
+  ],
+  "url": "https://arxiv.org/abs/2506.18167"
+ },
+ {
+  "name": [
+   "函数向量",
+   "Function vectors"
+  ],
+  "year": 2023,
+  "model": "GPT-J 6B, GPT-NeoX 20B, Llama 2",
+  "kind": "bank",
+  "group": "knowledge",
+  "n": 6,
+  "unit": [
+   "项主表代表任务",
+   "representative tasks in the main table"
+  ],
+  "note": [
+   "将关键注意力头的平均写入相加，得到反义词、首都查询和翻译等任务的向量。表 2 还报告了 34 项扩展任务。",
+   "A sum of mean writes from selected heads induces operations such as antonymy, capital lookup and translation. Table 2 also reports 34 further tasks."
+  ],
+  "url": "https://arxiv.org/abs/2310.15213"
+ },
+ {
+  "name": [
+   "上下文任务向量",
+   "In-context task vectors"
+  ],
+  "year": 2023,
+  "model": "LLaMA, GPT-J, Pythia",
+  "kind": "bank",
+  "group": "knowledge",
+  "n": 18,
+  "unit": [
+   "项单 token 输出任务",
+   "single-token output tasks"
+  ],
+  "note": [
+   "研究者把示例序列产生的隐藏向量移入新查询，测试算法、翻译、语言和事实四类任务。",
+   "Transplanting a hidden vector from demonstrations into a new query tests task transfer across algorithms, translation, language and factual knowledge."
+  ],
+  "url": "https://arxiv.org/abs/2310.15916"
+ },
+ {
+  "name": [
+   "星期与月份的圆形表征",
+   "Calendar circles"
+  ],
+  "year": 2024,
+  "model": "GPT-2, Mistral 7B, Llama 3 8B",
+  "kind": "subspace",
+  "group": "knowledge",
+  "n": 193,
+  "unit": [
+   "条日历运算提示",
+   "calendar arithmetic prompts"
+  ],
+  "note": [
+   "星期题 49 条、月份题 144 条。研究者在 Mistral 和 Llama 上干预圆形表征，检验它在周期计算中的作用。",
+   "The tasks contain 49 weekday and 144 month prompts. Interventions in Mistral and Llama test whether circular representations participate in modular arithmetic."
+  ],
+  "url": "https://arxiv.org/abs/2405.14860"
+ },
+ {
+  "name": [
+   "加法中的广义螺旋",
+   "Generalized helices in addition"
+  ],
+  "year": 2025,
+  "model": "GPT-J, Pythia 6.9B, Llama 3.1 8B",
+  "kind": "subspace",
+  "group": "knowledge",
+  "n": 4,
+  "unit": [
+   "个拟合周期",
+   "periods in the fit"
+  ],
+  "note": [
+   "以 GPT-J 为主要案例，在数值的线性趋势上叠加周期为 2、5、10、100 的傅里叶分量，检验操作数和和数的表征。",
+   "The GPT-J analysis fits a linear trend plus Fourier components with periods 2, 5, 10 and 100 to study representations of operands and sums."
+  ],
+  "url": "https://arxiv.org/abs/2502.00873"
+ },
+ {
+  "name": [
+   "十进制数位圆环",
+   "Base-ten digit circles"
+  ],
+  "year": 2024,
+  "model": "Llama 3 8B, Mistral 7B",
+  "kind": "subspace",
+  "group": "knowledge",
+  "n": 3,
+  "unit": [
+   "个比较数位",
+   "digit positions compared"
+  ],
+  "note": [
+   "把个位、十位和百位拆开比较。干预实验检验各数位的圆形表征如何参与数值预测。",
+   "The study separates units, tens and hundreds. Interventions test the contribution of circular digit representations to numerical predictions."
+  ],
+  "url": "https://arxiv.org/abs/2410.11781"
+ },
+ {
+  "name": [
+   "数值属性的比较",
+   "Comparing numerical properties"
+  ],
+  "year": 2024,
+  "model": "Llama 3 8B, Mistral 7B, Qwen2.5 7B",
+  "kind": "subspace",
+  "group": "knowledge",
+  "n": 3,
+  "unit": [
+   "种数值属性",
+   "numerical properties"
+  ],
+  "note": [
+   "用偏最小二乘法定位出生年、去世年与纬度的线性子空间，干预后检查实体间的大小比较。",
+   "Partial least squares locates subspaces for birth year, death year and latitude. Interventions test their role in comparisons between entities."
+  ],
+  "url": "https://arxiv.org/abs/2410.13194"
+ },
+ {
+  "name": [
+   "时间和地点的线性读出",
+   "Linear probes for space and time"
+  ],
+  "year": 2023,
+  "model": "Llama 2, Pythia",
+  "kind": "bank",
+  "group": "knowledge",
+  "n": 6,
+  "unit": [
+   "套时空数据",
+   "spatiotemporal datasets"
+  ],
+  "note": [
+   "三套地点数据覆盖世界、美国和纽约市。另三套数据用人物、艺术品与新闻标题检验时间读出。",
+   "Three spatial datasets cover the world, the US and New York City. Three temporal datasets use historical figures, artworks and news headlines."
+  ],
+  "url": "https://arxiv.org/abs/2310.02207"
+ },
+ {
+  "name": [
+   "黑白棋的相对棋色",
+   "Player-relative Othello probes"
+  ],
+  "year": 2023,
+  "model": "Othello-GPT",
+  "kind": "direction",
+  "group": "knowledge",
+  "n": 2,
+  "unit": [
+   "种相对棋色",
+   "relative ownership labels"
+  ],
+  "note": [
+   "按下一位落子者区分己方与对方，能线性读出占据方。空格另行处理。研究者还用向量运算改变预测落子。",
+   "Coding occupied squares as mine or theirs relative to the next player supports linear readout. Empty squares are tracked separately. Vector edits change predicted moves."
+  ],
+  "url": "https://arxiv.org/abs/2309.00941"
+ },
+ {
+  "name": [
+   "实体与属性的绑定编号",
+   "Entity–attribute binding IDs"
+  ],
+  "year": 2023,
+  "model": "LLaMA, Pythia",
+  "kind": "subspace",
+  "group": "knowledge",
+  "n": 5,
+  "unit": [
+   "项绑定编号来源任务",
+   "source tasks for binding IDs"
+  ],
+  "note": [
+   "表 2 将五项任务估计的绑定向量分别移入三实体首都问答。形状与颜色的绑定也能迁移到这项任务。",
+   "Table 2 transfers IDs from five sources into a three-entity capitals task. Even vectors estimated from shape–color bindings transfer."
+  ],
+  "url": "https://arxiv.org/abs/2310.17191"
+ },
+ {
+  "name": [
+   "上下文事实的提及次序",
+   "Order-of-mention addresses"
+  ],
+  "year": 2026,
+  "model": "Qwen2.5 7B, Gemma 3 4B, Llama 3.1 8B",
+  "kind": "subspace",
+  "group": "knowledge",
+  "n": 64,
+  "unit": [
+   "组每模型留出测试词",
+   "held-out word sets per model"
+  ],
+  "note": [
+   "交换两个事实的提及顺序，比较模型切换查询对象时的向量。三个主要模型的位移方向都随次序反转。",
+   "Reversing the order of two stated facts reverses the direction of the query shift between their subjects in all three main models."
+  ],
+  "url": "https://arxiv.org/abs/2610.00910"
+ },
+ {
+  "name": [
+   "陈述真值的方向",
+   "Truth directions"
+  ],
+  "year": 2023,
+  "model": "Llama 2",
+  "kind": "direction",
+  "group": "knowledge",
+  "n": 8,
+  "unit": [
+   "套人工构造的真值数据",
+   "curated true/false datasets"
+  ],
+  "note": [
+   "表 1 前八项覆盖地理、翻译、数值、否定和复合句。均值差探针跨数据集迁移，研究者还干预了真值判断。",
+   "The first eight rows of Table 1 cover geography, translation, comparisons, negation and composition. Mean-difference probes transfer across datasets, and interventions affect truth judgments."
+  ],
+  "url": "https://arxiv.org/abs/2310.06824"
+ },
+ {
+  "name": [
+   "关系的线性解码",
+   "Linear relation decoding"
+  ],
+  "year": 2023,
+  "model": "GPT-J, GPT-2 XL, LLaMA 13B",
+  "kind": "subspace",
+  "group": "knowledge",
+  "n": 47,
+  "unit": [
+   "种接受检验的关系",
+   "relations tested"
+  ],
+  "note": [
+   "用局部一阶近似将主体表征映到客体预测。不同关系的拟合效果差异明显，47 是受测关系总数。",
+   "A local first-order map connects subject representations to object predictions. Fidelity varies by relation. The count covers all relations tested."
+  ],
+  "url": "https://arxiv.org/abs/2308.09124"
+ },
+ {
+  "name": [
+   "多语模型的仿射子空间",
+   "Affine subspaces across languages"
+  ],
+  "year": 2022,
+  "model": "XLM-R",
+  "kind": "subspace",
+  "group": "knowledge",
+  "n": 88,
+  "unit": [
+   "种语言",
+   "languages"
+  ],
+  "note": [
+   "估计各语言的均值和表示子空间。沿均值差平移激活，可以改变掩码位置预测所用的语言。",
+   "The study estimates a mean and subspace for each language. Translating representations by differences in means can shift the language of masked-token predictions."
+  ],
+  "url": "https://arxiv.org/abs/2205.10964"
+ },
+ {
+  "name": [
+   "语言方向与词表几何",
+   "Language directions and token geometry"
+  ],
+  "year": 2025,
+  "model": "Llama 3.1 8B, Qwen2.5 7B, OpenMath2 8B",
+  "kind": "bank",
+  "group": "knowledge",
+  "n": 5,
+  "unit": [
+   "种 XNLI 语言",
+   "XNLI languages"
+  ],
+  "note": [
+   "英语、西班牙语、法语、德语和中文的线性探针逐层接受测试。研究比较语言方向和词表嵌入的对齐程度。",
+   "Layerwise probes distinguish English, Spanish, French, German and Chinese. The study also measures alignment between language directions and vocabulary embeddings."
+  ],
+  "url": "https://arxiv.org/abs/2511.16693"
+ },
+ {
+  "name": [
+   "跨语言上下文引导",
+   "Cross-lingual in-context steering"
+  ],
+  "year": 2026,
+  "model": "Llama 3.1 8B, Qwen2.5 7B/14B",
+  "kind": "bank",
+  "group": "knowledge",
+  "n": 19,
+  "unit": [
+   "种任务覆盖语言",
+   "languages across tasks"
+  ],
+  "note": [
+   "在 MGSM、XNLI 和 MSVAMP 上，用语言向量缩小英语示例与目标语言问题的距离，并测试跨任务复用。",
+   "Language vectors bridge English demonstrations and target-language queries on MGSM, XNLI and MSVAMP. The study also tests transfer across tasks."
+  ],
+  "url": "https://arxiv.org/abs/2602.02326"
+ },
+ {
+  "name": [
+   "AxBench 均值差字典",
+   "AxBench DiffMean"
+  ],
+  "year": 2025,
+  "model": "Gemma 2 9B IT · L20",
+  "kind": "bank",
+  "group": "dictionary",
+  "n": 16,
+  "unit": [
+   "K 个概念标签",
+   "K concept labels"
+  ],
+  "note": [
+   "同一层上为约一万六千个概念学习子空间。比较其方向夹角与矩阵的有效秩。",
+   "One layer carries a dictionary for roughly sixteen thousand concepts. Compare pairwise angles with the effective rank of the full matrix."
+  ],
+  "url": "https://huggingface.co/pyvene/gemma-diffmean-9b-it-res"
+ },
+ {
+  "name": [
+   "跨模型引导向量集",
+   "Released steering sets"
+  ],
+  "year": 2026,
+  "model": "Qwen3 8B · Mistral 7B · Gemma 2 9B",
+  "kind": "bank",
+  "group": "dictionary",
+  "n": 7,
+  "unit": [
+   "组已发布向量",
+   "released vector sets"
+  ],
+  "note": [
+   "同一个行为可在多个模型重复估计。发布者按行为与模型组合分组，覆盖拒答、不确定性等四类行为。",
+   "The authors group by model and target. Seven sets span four behaviors, including uncertainty and refusal."
+  ],
+  "url": "https://rotalabs.ai/blog/steering-vectors-on-huggingface/"
+ },
+ {
+  "name": [
+   "大规模稀疏字典",
+   "Scaling Monosemanticity"
+  ],
+  "year": 2024,
+  "model": "Claude 3 Sonnet",
+  "kind": "feature",
+  "group": "dictionary",
+  "n": 33554432,
+  "unit": [
+   "个最大字典特征槽位",
+   "features in the largest dictionary"
+  ],
+  "note": [
+   "三个字典的宽度分别是 2²⁰、2²²、2²⁵。统计某个 token 的活跃特征需另取激活值。",
+   "The three widths are 2²⁰, 2²² and 2²⁵. Active features for a token are measured from nonzero activations."
+  ],
+  "url": "https://transformer-circuits.pub/2024/scaling-monosemanticity/"
+ },
+ {
+  "name": [
+   "拒答的可控维数",
+   "Steering dimensionality"
+  ],
+  "year": 2026,
+  "model": "LLMs · Wang et al.",
+  "kind": "subspace",
+  "group": "behavior",
+  "n": 1,
+  "unit": [
+   "维，安全拒答的控制实验",
+   "dimension for safety refusal"
+  ],
+  "note": [
+   "该预印本中，多条不同方向都能各自控制安全拒答。一般情境的拒答在五维控制下仍有变化。",
+   "In this preprint multiple directions each steer safety refusals. For general refusals even five dimensions leave variation unexplained."
+  ],
+  "url": "https://arxiv.org/abs/2610.04245"
+ }
+]
