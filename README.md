@@ -1,2 +1,40 @@
-# representation-engineering-by-hand
-Reproducible Python labs for Representation Engineering by Hand · 表征工程配套实验
+# Representation Engineering by Hand · 表征工程
+
+[中英双语教材 · Interactive textbook](https://representation-engineering.chris02.chatgpt.site) · [中文纸书](https://representation-engineering.chris02.chatgpt.site/zh.pdf) · [English edition](https://representation-engineering.chris02.chatgpt.site/en.pdf)
+
+One Python file, 24 experiments, 79 numerical checks. Each numbered function is a small, inspectable model. The experiments use constructed examples so you can reproduce the arithmetic on paper.
+
+每一个两位数编号都对应正文的一章。先写下你的预测，再把程序输出和手算结果逐项比较。第 08 章中，两个模型在三张档案卡上打出相同的分数。删去对角线分量后，两条规则给出了不同的答案。
+
+## Start with Chapter 08 · 从第 08 章开始
+
+Python 3.11+ · Standard library only · CPU
+
+```bash
+git clone https://github.com/yiyuanli939/representation-engineering-by-hand.git
+cd representation-engineering-by-hand
+uv run --no-project --python 3.12 lab.py test
+uv run --no-project --python 3.12 lab.py 08
+uv run --no-project --python 3.12 lab.py all --seed 8 --out results
+```
+
+With an existing interpreter, use `python lab.py 08`. The output directory stores a JSON record with the seed, Python version, chapter and SHA-256 digest of the source. Compare the stored values when changing seeds.
+
+## Experiments · 实验
+
+| Chapters | Questions | 教材 |
+| --- | --- | --- |
+| 01–04 | What changes during prefill and attention? | [从输入位置读到 logits](https://representation-engineering.chris02.chatgpt.site/#01) |
+| 05–08 | What separates prediction from control? | [均值差、PCA、探针、投影](https://representation-engineering.chris02.chatgpt.site/#05) |
+| 09–12 | How do we select a direction? | [拒答、筛选、权重正交化、子空间](https://representation-engineering.chris02.chatgpt.site/#09) |
+| 13–16 | How do sparse features contribute to a direction? | [叠加、字典、特征审计](https://representation-engineering.chris02.chatgpt.site/#13) |
+| 17–20 | Which computations matter? | [替换、路径与归因图](https://representation-engineering.chris02.chatgpt.site/#17) |
+| 21–24 | How can an explanation be tested? | [统计、因果和复现](https://representation-engineering.chris02.chatgpt.site/#21) |
+
+The [engineering chapters](https://representation-engineering.chris02.chatgpt.site/#E1) cover project setup, uv, data organization, Hugging Face snapshots, tokenization, run tracking and scoped agent jobs. They include the larger PyTorch and Hugging Face examples.
+
+## Reproducing a result · 复跑
+
+Save the original JSON, change a single factor and run again in a fresh output directory. Run `python lab.py test` after editing. Record the chapter ID, seed, code digest, predicted effect and measured result. The book and code share chapter IDs across languages.
+
+先保留基线记录。每次只改一个因素，把结果写到独立目录。委托 agent 时，将允许修改的文件、试验次数、时间预算和停止条件写入任务单，用独立的执行器和评测脚本验收结果。
